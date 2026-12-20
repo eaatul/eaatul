@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endless Aura</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ff1e3c'/><text x='50' y='62' font-size='40' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>EA</text></svg>">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --red: #ff1e3c;
+    --red-dark: #b3001b;
+    --text: #f5f5f7;
+    --dim: #9a9aa8;
+    --border: #23232e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,30,60,0.15), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(255,30,60,0.10), transparent 45%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  /* EA Logo */
+  .logo {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff4d6a, var(--red) 40%, var(--red-dark) 100%);
+    box-shadow: 0 0 20px rgba(255,30,60,0.55), 0 0 60px rgba(255,30,60,0.55), inset 0 0 18px rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: pulse 3s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+  .logo::before {
+    content: "";
+    position: absolute; inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,30,60,0.5);
+    animation: ring 3s ease-in-out infinite;
+  }
+  .logo span {
+    font-size: 32px; font-weight: 800; letter-spacing: 2px;
+    color: #fff; text-shadow: 0 0 12px rgba(255,255,255,0.8);
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 20px rgba(255,30,60,0.55), 0 0 60px rgba(255,30,60,0.55), inset 0 0 18px rgba(0,0,0,0.6); }
+    50% { box-shadow: 0 0 35px rgba(255,30,60,0.55), 0 0 100px rgba(255,30,60,0.55), inset 0 0 18px rgba(0,0,0,0.6); }
+  }
+  @keyframes ring {
+    0%,100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.12); opacity: 0.15; }
+  }
+
+  h1 {
+    font-size: 26px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, var(--red), #fff);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
+  }
+  .sub {
+    color: var(--dim); font-size: 13px; letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  /* Card */
+  .card {
+    width: 100%; max-width: 350px;
+    background: rgba(18,18,26,0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 22px;
+    box-shadow: 0 0 40px rgba(255,30,60,0.08), 0 8px 30px rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+  }
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #0e0e15;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+  }
+  .input::placeholder { color: #55556a; }
+  .input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255,30,60,0.2);
+  }
+  .btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, var(--red-dark), var(--red));
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px; font-weight: 600; letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn:hover {
+    box-shadow: 0 0 22px rgba(255,30,60,0.55);
+    transform: translateY(-1px);
+  }
+  .btn:active { transform: translateY(0); }
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 16px 0;
+    color: var(--dim); font-size: 12px;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .alt-btn {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    color: var(--red);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .alt-btn:hover {
+    background: rgba(255,30,60,0.12);
+    box-shadow: 0 0 18px rgba(255,30,60,0.25);
+  }
+  .footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #55556a;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .footer a { color: var(--red); text-decoration: none; }
+</style>
+</head>
+<body>
+
+  <div class="logo"><span>EA</span></div>
+  <h1>Endless Aura</h1>
+  <p class="sub">Red Galactic Black Edition</p>
+
+  <div class="card">
+    <input class="input" type="text" placeholder="Username, email or phone" />
+    <input class="input" type="password" placeholder="Password" />
+    <button class="btn">Log In</button>
+    <div class="divider">OR</div>
+    <button class="alt-btn">Continue with Endless Aura</button>
+  </div>
+
+  <p class="footer">© 2025 <a href="#">Endless Aura</a> — All rights reserved.</p>
+
+</body>
+</html>
